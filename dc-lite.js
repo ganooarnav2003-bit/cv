@@ -233,9 +233,38 @@
         b.onclick = function () {
           var target = root.querySelector('div[style*="max-width:560px"]');
           if (!target) return;
-          target.classList.add("dc-print-target");
-          window.print();
-          setTimeout(function () { target.classList.remove("dc-print-target"); }, 500);
+          function loadScript(src, cb) {
+            var s = document.createElement("script");
+            s.src = src;
+            s.onload = cb;
+            s.onerror = cb;
+            document.head.appendChild(s);
+          }
+          function run() {
+            var jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+            if (!window.html2canvas || !jsPDFCtor) return;
+            window.html2canvas(target, { scale: 2, useCORS: true, backgroundColor: "#ffffff" }).then(function (canvas) {
+              var imgData = canvas.toDataURL("image/png");
+              var pageWidth = 210, pageHeight = 297; // A4 in mm
+              var imgWidth = pageWidth;
+              var imgHeight = (canvas.height * imgWidth) / canvas.width;
+              var pdf = new jsPDFCtor({ unit: "mm", format: "a4" });
+              var heightLeft = imgHeight, position = 0;
+              pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+              heightLeft -= pageHeight;
+              while (heightLeft > 0) {
+                position = heightLeft - imgHeight;
+                pdf.addPage();
+                pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+              }
+              pdf.save("resume.pdf");
+            });
+          }
+          if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) return run();
+          loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", function () {
+            loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", run);
+          });
         };
       } else if (t === "Download PNG") {
         b.onclick = function () {
