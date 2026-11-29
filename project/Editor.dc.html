@@ -213,7 +213,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(
         <label>Profile photo (optional)</label>
         <sc-if value="{{ hasPhoto }}">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-            <img src="{{photo}}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--border)">
+            <img src="{{photo}}" alt="Your uploaded profile photo" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--border)">
             <button type="button" onClick="{{ removePhoto }}" style="background:var(--chip-bg);color:#B42318;font-size:12px;font-weight:600;padding:6px 10px;border-radius:7px">Remove photo</button>
           </div>
         </sc-if>
@@ -313,7 +313,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(
         <sc-if value="{{ v1 }}">
           <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px">
             <sc-if value="{{ hasPhoto }}">
-              <img src="{{photo}}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0">
+              <img src="{{photo}}" alt="Profile photo on resume preview" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0">
             </sc-if>
             <sc-if value="{{ !hasPhoto }}">
               <div style="width:56px;height:56px;border-radius:50%;background:{{accent}};flex-shrink:0"></div>
