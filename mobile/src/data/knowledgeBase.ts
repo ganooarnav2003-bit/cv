@@ -265,8 +265,8 @@ export function matchAnswer(raw: string): string {
 
   const inScope = IN_SCOPE_WORDS.some((k) => text.includes(normalizeText(k)));
   if (inScope) {
-    return "Good question — I don't have an exact match for that, but here's the short version: keep it simple, consistent, and focused on one clear message or skill set at a time. Try rephrasing, or ask me about layout, wording, ATS keywords, cover letters, LinkedIn, career gaps, or skills for more specific tips.";
+    return "That's a good question, and I don't want to guess at specifics I'm not sure of — but here's the short version: keep it simple, consistent, and focused on one clear message or skill set at a time. Feel free to rephrase, or ask me about layout, wording, ATS keywords, cover letters, LinkedIn, career gaps, or skills for more specific tips.";
   }
-  return "I didn't quite catch how that relates to your CV. I'm built to help with resume and job-application topics — try asking about layout, wording, ATS keywords, cover letters, LinkedIn, career gaps, certifications, or get your CV's content rated.";
+  return "I'm sorry, I'm not quite sure how that connects to your CV, so I'd rather ask than guess and risk giving you the wrong answer. I'm MR.DRAFTORA, and I'm happy to help with anything about resumes and job applications — layout, wording, ATS keywords, cover letters, LinkedIn, career gaps, certifications, or rating your CV's content. What would you like help with?";
 }
 

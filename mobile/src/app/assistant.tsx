@@ -92,10 +92,10 @@ export default function AssistantScreen() {
       return "Hey! Ask me anything about your resume — layout, wording, cover letters, LinkedIn, career gaps, or get your content quality rated. What do you need help with?";
     }
     if (isScopeQuestion(trimmed)) {
-      return `Yes — MR.DRAFTORA is built specifically to help with CVs and resumes. I don't answer questions outside resume and job-application topics. Here's what I cover:\n${CAPABILITIES_LIST}`;
+      return `That's right — I'm MR.DRAFTORA, and I focus specifically on CVs, resumes, and job applications so I can give you the most useful help in that area. Here's everything I can do for you:\n${CAPABILITIES_LIST}`;
     }
     if (isCapabilityQuestion(trimmed)) {
-      return `Here's what I can help with:\n${CAPABILITIES_LIST}\nJust type your question and I'll do my best.`;
+      return `Happy to help! Here's what I can do for you:\n${CAPABILITIES_LIST}\nJust ask, and I'll do my best to help.`;
     }
     if (isYes(trimmed)) {
       return 'Sure — what kind of help do you need? For example: layout and design, wording for a section, a cover letter, or rating your resume\'s content quality.';
