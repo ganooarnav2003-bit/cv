@@ -306,7 +306,12 @@ function isAcknowledgement(raw) {
   const ACK_PHRASES = [
     "ok", "okay", "k", "kk", "alright", "all right", "got it", "gotit",
     "understood", "cool", "sounds good", "great", "nice", "perfect",
-    "thanks", "thank you", "thx", "ty", "appreciate it", "noted", "fine", "good"
+    "thanks", "thank you", "thx", "ty", "appreciate it", "noted", "fine", "good",
+    "ok thanks", "okay thanks", "ok thank you", "okay thank you",
+    "alright thanks", "alright thank you", "cool thanks", "cool thank you",
+    "great thanks", "great thank you", "thanks a lot", "thank you so much",
+    "thanks so much", "many thanks", "ok great", "okay great", "got it thanks",
+    "got it thank you", "perfect thanks", "perfect thank you"
   ];
   return ACK_PHRASES.includes(text);
 }
