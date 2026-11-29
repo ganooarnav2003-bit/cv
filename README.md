@@ -37,3 +37,7 @@ The site is static. `index.html` loads `dc-lite.js`, a small runtime that render
 
 - Local: `python3 -m http.server` then open http://localhost:8000
 - Vercel: import the repo, framework preset "Other", no build command, output directory left as the root.
+
+## Native mobile app
+
+[`mobile/`](./mobile) is a separate, genuinely native Android/iOS app (Expo + React Native + Expo Router), distinct from the responsive web app above — same DRAFTORA templates, editor, scoring, and MR.DRAFTORA assistant, rebuilt as native screens with on-device storage instead of a shared web layout. See [`mobile/README.md`](./mobile/README.md) for setup and build instructions.
