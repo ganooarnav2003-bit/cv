@@ -122,7 +122,10 @@ export function isRatingRequest(raw: string): boolean {
 }
 
 export function isAcknowledgement(raw: string): boolean {
-  const text = raw.toLowerCase().trim().replace(/[.!]+$/, "");
+  // Strip all punctuation (commas, periods, exclamation marks, etc.), not just a
+  // trailing "." or "!", and collapse whitespace, so "Ok, thanks!" and "ok   thanks"
+  // match the same way as "ok thanks".
+  const text = raw.toLowerCase().trim().replace(/[^a-z\s]/g, "").replace(/\s+/g, " ").trim();
   const ACK_PHRASES = [
     "ok", "okay", "k", "kk", "alright", "all right", "got it", "gotit",
     "understood", "cool", "sounds good", "great", "nice", "perfect",
