@@ -57,6 +57,15 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(
   .panel{max-width:100% !important}
   .scorerow{flex-direction:column !important;align-items:flex-start !important}
 }
+@media (max-width:600px){
+  header{padding-left:16px !important;padding-right:16px !important}
+  .layout{padding-left:16px !important;padding-right:16px !important}
+  .panel.card{padding:16px !important}
+  #resumePreview{padding:22px !important}
+}
+@media (max-width:420px){
+  header{flex-wrap:wrap}
+}
 @media print{
   body *{visibility:hidden}
   #resumePreview,#resumePreview *{visibility:visible}
